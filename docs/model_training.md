@@ -81,3 +81,20 @@ Results folder: `runs/yolo26s_640`
 - Compared with the baseline, YOLO26s is slightly better on most scores (under 1 point).
 - no_helmet recall is the same as the baseline (0.916 vs 0.917).
 - A bigger model did not help much. More no_helmet data (especially top-view) is likely a better improvement.
+
+## YOLO26s with 100 epochs
+Run: `python src/training/train.py yolo26s_640_e100`
+
+| | 50 epochs | 100 epochs |
+|---|---|---|
+| mAP50 (all) | 0.960 | 0.961 |
+| mAP50-95 (all) | 0.641 | 0.640 |
+| no_helmet recall | 0.916 | 0.907 |
+| no_helmet precision | 0.914 | 0.924 |
+| Training time | 58 min | 1 h 54 min |
+
+- Training longer did not improve the model.and no_helmet recall went down.
+- val/cls_loss starts going up after about epoch 60, and mAP50 slowly drops after epoch 60. This is the start of overfitting.
+- Decision: So keep the 50 epoch model (`yolo26s_640`).
+- Lesson: more epochs is not always better. The best range here is about 50 to 60 epochs.
+- Finally we keep that 50 epchos model.
