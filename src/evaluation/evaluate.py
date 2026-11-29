@@ -15,10 +15,10 @@ def main():
                   split="test",               # use the 500 test images, not val
                   imgsz=640,
                   batch=16,
-                  conf=0.30,
+                  conf=0.50,
                   device=0,
                   project=str(Path.cwd() / "runs"),
-                  name=f"test_{model_name}_3")  # ex - runs/test_yolo26n
+                  name=f"test_{model_name}_4")  # ex - runs/test_yolo26n
 
     print("\nTesting finished!")
     
