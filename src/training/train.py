@@ -10,7 +10,11 @@ def main():
 
                     "yolo26s_640" : {"model" : "yolo26s.pt", "data" : "configs/kaggle_v1.yaml","epochs" : 50,
                                     "imgsz" : 640, "batch" : 16, "workers" : 4, "device" : 0, "seed" : 42, 
-                                    "project" : f"{Path.cwd()}/runs", "name" : "yolo26s_640"}}
+                                    "project" : f"{Path.cwd()}/runs", "name" : "yolo26s_640"},
+
+                    "yolo26s_640_e100" : {"model" : "yolo26s.pt", "data" : "configs/kaggle_v1.yaml","epochs" : 100,
+                                    "imgsz" : 640, "batch" : 16, "workers" : 4, "device" : 0, "seed" : 42, 
+                                    "project" : f"{Path.cwd()}/runs", "name" : "yolo26s_640_e100"}}
 
     try :
         experiment_model = sys.argv[1] #Get model as CLI parameter
