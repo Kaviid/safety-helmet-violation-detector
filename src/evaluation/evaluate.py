@@ -12,13 +12,13 @@ def main():
 
         model = YOLO(weights) # load that trained model in runs folder
         model.val(data="configs/kaggle_v1.yaml",
-                  split="test",               # use the 500 test images, not val
+                  split="val",               # use the 500 test images, not val
                   imgsz=640,
                   batch=16,
-                  conf=0.70,
+                  conf=0.20,
                   device=0,
                   project=str(Path.cwd() / "runs"),
-                  name=f"test_{model_name}_6")  # ex - runs/test_yolo26n
+                  name=f"test_{model_name}_2_val")  # ex - runs/test_yolo26n
 
     print("\nTesting finished!")
     
