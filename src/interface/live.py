@@ -54,15 +54,26 @@ def main():
                 no_helmet += 1
 
         #Display information
+        if no_helmet > 0:
+            box_colour = (0, 0, 150)      # dark red (BGR)
+            box_height = 115              # taller, to fit the warning line
+        else:
+            box_colour = (40, 40, 40)     # dark grey
+            box_height = 75
+
+        overlay = draw.copy()
+        cv2.rectangle(overlay, (0, 0), (400, box_height), box_colour, -1)
+        draw = cv2.addWeighted(overlay, 0.6, draw, 0.4, 0)
+
+        # text on top of the box
         cv2.putText(draw, f"FPS: {fps:.0f}", (10, 30),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2)
         cv2.putText(draw, f"Helmet: {helmet}  No helmet: {no_helmet}", (10, 60),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2)
 
-        #red warning for no helmet
         if no_helmet > 0:
             cv2.putText(draw, "WARNING: NO HELMET!", (10, 100),
-                        cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 0, 255), 3)
+                        cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 255, 255), 3)   # yellow, stands out on red
 
         cv2.imshow("Safety helmet detector (Press q for exit)",draw)
         if cv2.waitKey(delay) &  0xFF == ord("q"):
