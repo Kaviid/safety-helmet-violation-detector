@@ -4,9 +4,14 @@ import sys
 import cv2
 import time
 import math
+from datetime import datetime, timezone
 
 MODEL_PATH = "models/helmet_v1_yolo26s.pt"
 CONF = 0.20 #Read docs/model_evaluate.md for why choose 0.20
+
+now = datetime.now()
+
+Path("outputs/violations").mkdir(parents=True, exist_ok=True) #Folder create to save violations
 
 def main():
     if len(sys.argv) < 2 or len(sys.argv) > 2:
@@ -52,6 +57,7 @@ def main():
             if int(cl.boxes.cls.tolist()[0]) == 0:
                 helmet += 1
             else:
+                
                 no_helmet += 1
                 xyxy = cl.boxes.xyxy #Get no helmet person box measurements of xyxy
                 for box in xyxy:
@@ -59,6 +65,9 @@ def main():
                     y1 = int(math.ceil(box[1]))
                     x2 = int(math.ceil(box[2]))
                     y2 = int(math.ceil(box[3]))
+
+                    crop = frame[y1:y2, x1:x2]  #Crop that person 
+                    cv2.imwrite(f"outputs/violations/{now.strftime("%Y-%m-%d-%I-%M-%p")}.jpg", crop)
 
         #Display information
         if no_helmet > 0:
