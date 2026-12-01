@@ -47,11 +47,17 @@ def main():
         #Count each class in one frame
         helmet = 0
         no_helmet = 0
-        for cls in result.boxes.cls.tolist():
-            if int(cls) == 0:
+        for cl in result:
+            if int(cl.boxes.cls.tolist()[0]) == 0:
                 helmet += 1
             else:
                 no_helmet += 1
+                xyxy = cl.boxes.xyxy #Get no helmet person box measurements of xyxy
+                for box in xyxy:
+                    x1 = box[0]
+                    y1 = box[1]
+                    x2 = box[2]
+                    y2 = box[3]
 
         #Display information
         if no_helmet > 0:
