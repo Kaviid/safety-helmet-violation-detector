@@ -26,3 +26,16 @@ def main():
     if not cap.isOpened():
         print("Could not open the camera or video")
         sys.exit(1)
+
+    while True:
+        ok,frame = cap.read() #read one frame and Ok store True or False - False mean end of video
+        if not ok:
+            break
+
+        results = model.predict(frame, 
+                               conf=CONF, 
+                               verbose=True) #check one frame and predict
+
+        result = results[0]
+        draw = result.plot() #Give copy of frame with box
+        
