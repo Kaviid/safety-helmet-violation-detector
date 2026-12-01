@@ -11,3 +11,18 @@ def main():
     if len(sys.argv) < 2 or len(sys.argv) > 2:
         print("Usage: python src/inference/live.py <0 for webcam | video path>")
         sys.exit(1)
+
+    source = sys.argv[1]
+    if source.isdigit() :
+        source = int(source)
+
+    if not Path(source).exists():
+        print(f"Video not found : {source}")
+        sys.exit(1)
+
+    model = YOLO(MODEL_PATH)
+    cap = cv2.VideoCapture(source)
+
+    if not cap.isOpened():
+        print("Could not open the camera or video")
+        sys.exit(1)
