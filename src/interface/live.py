@@ -5,3 +5,9 @@ import cv2
 import time
 
 MODEL_PATH = "models/helmet_v1_yolo26s.pt"
+CONF = 0.20 #Read docs/model_evaluate.md for why choose 0.20
+
+def main():
+    if len(sys.argv) < 2 or len(sys.argv) > 2:
+        print("Usage: python src/inference/live.py <0 for webcam | video path>")
+        sys.exit(1)
