@@ -3,6 +3,7 @@ from pathlib import Path
 import sys
 import cv2
 import time
+import math
 
 MODEL_PATH = "models/helmet_v1_yolo26s.pt"
 CONF = 0.20 #Read docs/model_evaluate.md for why choose 0.20
@@ -54,10 +55,10 @@ def main():
                 no_helmet += 1
                 xyxy = cl.boxes.xyxy #Get no helmet person box measurements of xyxy
                 for box in xyxy:
-                    x1 = box[0]
-                    y1 = box[1]
-                    x2 = box[2]
-                    y2 = box[3]
+                    x1 = int(math.ceil(box[0]))
+                    y1 = int(math.ceil(box[1]))
+                    x2 = int(math.ceil(box[2]))
+                    y2 = int(math.ceil(box[3]))
 
         #Display information
         if no_helmet > 0:
