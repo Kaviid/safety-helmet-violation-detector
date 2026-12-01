@@ -67,7 +67,7 @@ def main():
                     y2 = int(math.ceil(box[3]))
 
                     crop = frame[y1:y2, x1:x2]  #Crop that person 
-                    cv2.imwrite(f"outputs/violations/{now.strftime("%Y-%m-%d-%I-%M-%p")}.jpg", crop)
+                    cv2.imwrite(f"outputs/violations/{now.strftime("%Y-%m-%d-%I-%M-%S-%p")}.jpg", crop)
 
         #Display information
         if no_helmet > 0:
