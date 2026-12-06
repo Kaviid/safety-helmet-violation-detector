@@ -194,10 +194,10 @@ for f in Path("data/raw/IITU_Safety-Helmet_Dataset").rglob("*.txt"):
 
         h,w = cv2.imread(f"{f.parent.parent}/images/{f.stem}.jpg").shape[:2]
 
-        xmin = int(bnd.find("xmin").text)
-        xmax = int(bnd.find("xmax").text)
-        ymin = int(bnd.find("ymin").text)
-        ymax = int(bnd.find("ymax").text)
+        xmin = (x_center - box_width / 2)  * w
+        xmax = (x_center + box_width / 2) * w
+        ymin = (y_center - box_height / 2) * h
+        ymax = (y_center + box_height / 2) * h
 
         def add_problems(reason):
             problems.append((f.name, obj.find("name").text, xmin, ymin, xmax, ymax, reason))
