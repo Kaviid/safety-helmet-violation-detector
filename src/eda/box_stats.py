@@ -200,7 +200,7 @@ for f in Path("data/raw/IITU_Safety-Helmet_Dataset").rglob("*.txt"):
         ymax = (y_center + box_height / 2) * h
 
         def add_problems(reason):
-            problems.append((f.name, obj.find("name").text, xmin, ymin, xmax, ymax, reason))
+            problems.append((f.name, id, xmin, ymin, xmax, ymax, reason))
 
         if xmin == xmax or ymin == ymax :
             add_problems("0 pixels wide")
@@ -227,28 +227,23 @@ print("Box sizes analyzing...")
 tiny_boxes_5 = [] # For count tiny boxes size and store that file
 tiny_boxes_8 = []
 area_list = []
-for f in Path("data/raw/kaggle_hardhat").rglob("*.xml"):
-    tree = ET.parse(f)
-    root = tree.getroot()
-    objects = root.findall("object")
-    for obj in objects :
-        if obj.find("name").text != "person":
-            bnd = obj.find("bndbox")
-            xmin = int(bnd.find("xmin").text)
-            xmax = int(bnd.find("xmax").text)
-            ymin = int(bnd.find("ymin").text)
-            ymax = int(bnd.find("ymax").text)       
+for f in Path("data/raw/IITU_Safety-Helmet_Dataset").rglob("*.txt"): 
+    h,w = cv2.imread(f"{f.parent.parent}/images/{f.stem}.jpg").shape[:2]
 
-            box_w = xmax - xmin
-            box_h = ymax - ymin
-            area = box_w * box_h
-            area_list.append((f.name , area))
+    xmin = (x_center - box_width / 2)  * w
+    xmax = (x_center + box_width / 2) * w
+    ymin = (y_center - box_height / 2) * h
+    ymax = (y_center + box_height / 2) * h    
 
-            if box_w < 5 or box_h < 5:
-                tiny_boxes_5.append(f.name)
-            if box_w < 8 or box_h < 8:
-                tiny_boxes_8.append(f.name)          
+    box_w = xmax - xmin
+    box_h = ymax - ymin
+    area = box_w * box_h
+    area_list.append((f.name , area))
 
+    if box_w < 5 or box_h < 5:
+        tiny_boxes_5.append(f.name)
+    if box_w < 8 or box_h < 8:
+        tiny_boxes_8.append(f.name)          
 
 #print(f"{len(area_list)}") #Must equal to 24,751
 
