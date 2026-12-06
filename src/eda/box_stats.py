@@ -189,8 +189,10 @@ for f in Path("data/raw/IITU_Safety-Helmet_Dataset").rglob("*.txt"):
         id = line.split()[0]
         x_center = line.split()[1]
         y_center = line.split()[2]
-        width = line.split()[3]
-        height = line.split()[4]
+        box_width = line.split()[3]
+        box_height = line.split()[4]
+
+        h,w = cv2.imread(f"{f.parent.parent}/images/{f.stem}.jpg").shape[:2]
 
         xmin = int(bnd.find("xmin").text)
         xmax = int(bnd.find("xmax").text)
