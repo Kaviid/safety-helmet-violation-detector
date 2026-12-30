@@ -35,3 +35,16 @@ in `outputs/eda/Dtaset-3_outliers`.
         Tiny boxes < 5 : 80
         Tiny boxes < 8 : 8088
 
+As the final eda check I analized size of images `src/eda/images_size_analyze.py`.
+    These are I got values :
+            Images sizes : 
+            640x640 : 7542
+
+        Boxes per image analyzing...
+            Min : 0
+            Max : 149
+            Avg : 1.1930522407849378
+Output plot graph saved in `outputs/eda/boxes_per_image-Dataset-3.png`.
+And in here I ignored person labels/boxes.
+
+So our EDA check and analyzes are done :)
