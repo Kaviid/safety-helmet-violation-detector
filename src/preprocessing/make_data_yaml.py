@@ -1,7 +1,7 @@
 from pathlib import Path
 
 # full path to the split dataset, on whatever computer runs this
-dataset_path = (Path.cwd() / "data/processed/kaggle_split").as_posix()
+dataset_path = (Path.cwd() / "data/processed/Dataset-3_split").as_posix()
 
 # create 'configs' folder
 config_dir = Path.cwd() / "configs"
@@ -18,7 +18,7 @@ names:
   1: no_helmet
 """
 
-(config_dir / "kaggle_v1.yaml").write_text(text)
-print(f"Created: {config_dir / 'kaggle_v1.yaml'}")
+(config_dir / "Dataset-3_v1.yaml").write_text(text)
+print(f"Created: Dataset-3_v1.yaml")
 
 # YOLO finds the labels by itself. We only tell that where the images are.

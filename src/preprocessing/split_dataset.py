@@ -2,12 +2,12 @@ from pathlib import Path
 import random
 import shutil
 
-base = Path("data/processed/kaggle_split")
+base = Path("data/processed/Dataset-3_split")
 for sub in ["images", "labels"]:
     for split in ["train", "val", "test"]:
         (base / sub / split).mkdir(parents=True, exist_ok=True)
 
-images = sorted(Path("data/processed/kaggle/images").glob("*.png"))
+images = sorted(Path("data/raw/Dataset-3/images").glob("*.jpg"))
 
 random.seed(42)
 random.shuffle(images)
@@ -25,11 +25,12 @@ split_record = {"train": 0, "val": 0, "test": 0}
 box_counts = {"train": {0: 0, 1: 0}, "val": {0: 0, 1: 0}, "test": {0: 0, 1: 0}}
 
 for split_name, split_file in splits.items():
-    dst_img = Path(f"data/processed/kaggle_split/images/{split_name}")
-    dst_lab = Path(f"data/processed/kaggle_split/labels/{split_name}")
+    dst_img = Path(f"data/processed/Dataset-3_split/images/{split_name}")
+    dst_lab = Path(f"data/processed/Dataset-3_split/labels/{split_name}")
     for i in split_file:
+        #print(i)
         shutil.copy2(i, dst_img) # copies into that folder 
-        l = Path(f"data/processed/kaggle/labels/{i.stem}.txt")
+        l = Path(f"data/raw/Dataset-3/labels/{i.stem}.txt")
 
         text = l.read_text() #Count each split files classes
         for line in text.splitlines():
@@ -44,5 +45,6 @@ for key,count in split_record.items():
 
 print("\nCheck split dataset classes balance...")
 for key,count in box_counts.items():
+    print("")
     for cls,id_count in count.items():
         print(f"{key} : {cls} - {id_count}")
