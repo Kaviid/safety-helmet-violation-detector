@@ -14,7 +14,15 @@ def main():
 
                     "yolo26s_640_e100" : {"model" : "yolo26s.pt", "data" : "configs/kaggle_v1.yaml","epochs" : 100,
                                     "imgsz" : 640, "batch" : 16, "workers" : 4, "device" : 0, "seed" : 42, 
-                                    "project" : f"{Path.cwd()}/runs", "name" : "yolo26s_640_e100"}}
+                                    "project" : f"{Path.cwd()}/runs", "name" : "yolo26s_640_e100"},
+
+                    "yolo26x_640" : {"model" : "yolo26x.pt", "data" : "configs/Dataset-3_v1.yaml","epochs" : 100,
+                                    "imgsz" : 640, "batch" : 4, "workers" : 2, "amp": True, "cache": False,  "device" : 0, "seed" : 42, 
+                                    "project" : f"{Path.cwd()}/runs", "name" : "yolo26x_640"},
+
+                    "yolo26s_640_DT-3" : {"model" : "yolo26s.pt", "data" : "configs/Dataset-3_v1.yaml","epochs" : 50,
+                                    "imgsz" : 640, "batch" : 16, "workers" : 4, "device" : 0, "seed" : 42, 
+                                    "project" : f"{Path.cwd()}/runs", "name" : "yolo26s_640_Dataset-3"}}
 
     try :
         experiment_model = sys.argv[1] #Get model as CLI parameter

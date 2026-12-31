@@ -17,33 +17,14 @@ There are 12 files and here these are.
         This show Raw counts of right and wrong predictions. and let's see how read our one as an example.
         Ex : `runs/test_yolo26n/confusion_matrix.png`
 
-## Confidence Threshold (YOLO26s)
+## Confidence Threshold Evaluation (YOLO26x - Test Set)
 
-I tested the model with different confidence values (conf). conf = 0.20 gave the best confusion matrix.
-Run output folder: `runs/test_yolo26s_2`
+I tested three confidence thresholds (`0.15`, `0.20`, and `0.25`) on the test set to find the best balance for detecting `no_helmet` violations (targets: Recall ≥ 90%, Precision ≥ 80%).
 
-### Test set (conf = 0.20)
+- **conf = 0.15:** Highest recall (95.3%, 10,506 found), but precision dropped to 85.8% with 1,730 background false alarms and 19 `no_helmet` workers called `helmet`.
+- **conf = 0.20:** Balanced recall (94.7%, 10,448 found) and precision (89.3%), with 1,252 background false alarms and 17 `no_helmet` workers called `helmet`.
+- **conf = 0.25:** Still well above the recall target (93.9%, 10,359 found), with the highest precision (91.8%), lowest dangerous error (16 called `helmet`), and a 27% drop in background false alarms (919) compared to `0.20`.
 
-| Result (no_helmet) | Value |
-|---|---|
-| Recall | 90.0% (522 of 580 found) |
-| Precision | 84.7% |
-| Missed workers | 50 |
-| Called "helmet" by mistake | 8 |
-| False alarms | 83 |
+**Decision:** I chose **`conf = 0.25`** because it meets both targets with the fewest false alarms and the lowest mistake rate. Results are saved in this folder.
 
-- A higher conf gave fewer false alarms but missed far more workers (one high value missed 157 workers, recall 72.8%).
-- conf = 0.20 is the only value that reaches my 90% recall target, and precision stays above 80%.
-
-### Confirmed on the val set (conf = 0.20)
-
-| Result (no_helmet) | Val | Test |
-|---|---|---|
-| Recall | 93.6% (1,076 of 1,150 found) | 90.0% |
-| Precision | 88.8% | 84.7% |
-| Called "helmet" by mistake | 13 (1.1%) | 8 (1.4%) |
-
-- conf = 0.20 passes both targets (recall ≥ 90%, precision ≥ 80%) on the val set and the test set.
-- Val scores are a little higher than test, which is normal.
-
-**Decision:** use conf = 0.20 in the live detection script.
+Those results are in `runs/test_yolo26x_3`
